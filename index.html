@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Interview Practice</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Firebase (only used if you fill firebaseConfig in script.js) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🎯 Daily Interview Practice</h1>
+    <div class="top-right">
+      <button id="admin-btn">Admin</button>
+    </div>
+    <p id="subtitle">Practice 3 questions daily — Basic, Technical & Behavioral</p>
+  </header>
+
+  <main>
+    <section id="status-area" class="card">
+      <div class="status-left">
+        <div>
+          <strong>Today:</strong> <span id="today-date"></span>
+        </div>
+        <div>
+          <strong>Progress:</strong>
+          <div id="progress-wrapper">
+            <div id="progress-bar"></div>
+          </div>
+          <span id="progress-text">0/9</span>
+        </div>
+      </div>
+      <div class="status-right">
+        <div><strong>Streak:</strong> <span id="streak-count">0</span> 🔥</div>
+        <div><button id="reset-streak">Reset Streak</button></div>
+      </div>
+    </section>
+
+    <section id="today-section" class="card">
+      <h2>Today's Questions</h2>
+
+      <div class="three-columns">
+        <div class="question-container" id="basic-section">
+          <h3>Basic</h3>
+          <div class="questions"></div>
+        </div>
+
+        <div class="question-container" id="technical-section">
+          <h3>Technical</h3>
+          <div class="questions"></div>
+        </div>
+
+        <div class="question-container" id="behavior-section">
+          <h3>Behavioral</h3>
+          <div class="questions"></div>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button id="submit-btn">Save Today's Answers</button>
+      </div>
+    </section>
+
+    <section id="previous-section" class="card">
+      <h2>📚 Previous Attempts</h2>
+      <ul id="previous-list"></ul>
+    </section>
+  </main>
+
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-content card">
+      <h3>Admin Panel</h3>
+      <div id="admin-auth">
+        <label>Password (front-end only):</label>
+        <input type="password" id="admin-password" placeholder="Enter admin password" />
+        <button id="admin-login">Login</button>
+        <small>Default password: <code>admin123</code> (change in script.js)</small>
+      </div>
+
+      <div id="admin-panel-area" class="hidden">
+        <h4>Add Question</h4>
+        <select id="admin-section-select">
+          <option value="basic">Basic</option>
+          <option value="technical">Technical</option>
+          <option value="behavior">Behavioral</option>
+        </select>
+        <textarea id="admin-q-text" placeholder="Type new question here..."></textarea>
+        <button id="admin-add-btn">Add Question</button>
+
+        <h4>Existing Questions</h4>
+        <div id="admin-questions-list"></div>
+
+        <div style="margin-top:12px;">
+          <button id="admin-logout">Logout</button>
+          <button id="close-admin">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built by Amita — Front-end only demo</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
